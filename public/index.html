@@ -1,188 +1,348 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FOOTLY</title>
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03100b">
+<title>FOOTLY</title>
+<link rel="manifest" href="/manifest.webmanifest">
 <style>
-:root{color-scheme:dark;--g:#2bff88;--card:#101713;--line:#1f2b24;--mu:#8c9a91}
+:root{--g:#2bff88;--bg:#050806;--card:#101713;--line:#24332a;--muted:#91a197}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;color:#f3f7f4;font:500 15px/1.35 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top)}
-#app{max-width:480px;margin:auto;padding:0 14px 96px}
-button,input,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-header{display:flex;align-items:center;gap:8px;padding:12px 0}
-.brand{font:italic 800 28px 'Barlow Condensed',system-ui,sans-serif;flex:1}
-.ic{min-width:40px;height:40px;border-radius:20px;background:var(--card)}
-h2{font-size:18px;margin:20px 0 10px}
-.card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;padding:11px;text-align:left}
-.row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
-.score{font-size:28px;font-weight:700}.g{color:var(--g)}small,.mu{color:var(--mu)}
-img{width:40px;height:40px;object-fit:contain;display:block;margin:0 auto 4px}
-.sm{width:22px;height:22px;display:inline;vertical-align:middle;margin:0 6px 0 0}
-input,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px}
-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;background:#080c0a;border-top:1px solid var(--line);padding:8px 2px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;font-size:12px;color:var(--mu)}nav button.on{color:var(--g);font-weight:700}
-table{width:100%;border-collapse:collapse}td,th{padding:8px 3px;border-top:1px solid var(--line);text-align:left}
-.note{padding:16px;text-align:center;color:var(--mu)}.err{color:#ff8a95}
-.act{border:1px solid var(--g);color:var(--g);border-radius:20px;padding:5px 14px;margin:8px 0}
-.act.sel{background:var(--g);color:#000}
-.source-link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--g);text-decoration:none;margin-top:8px;font-weight:700}
-.value-panel{background:linear-gradient(135deg,#122219,#0d130f);border:1px solid #244331;border-radius:16px;padding:14px;margin:12px 0}
-.value-number{font-size:25px;font-weight:800;color:var(--g);margin:6px 0}
-.player-hero{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,#14251b,#0b100d);border:1px solid #244331;border-radius:18px;padding:15px;margin:12px 0}
-.player-hero img{width:88px;height:104px;object-fit:cover;border-radius:12px;background:#18231c;margin:0}
-.player-hero h2{font-size:21px;margin:0 0 5px}.player-meta{color:var(--mu);font-size:13px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.stat-tile{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 8px;text-align:center}
-.stat-tile b{display:block;font-size:20px;color:var(--g)}.stat-tile small{font-size:11px}
-.profile-section{margin-top:18px}.profile-section h2{margin:0 0 10px}
-.value-chart{width:100%;height:120px;display:block;margin-top:10px}
-.performance-chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
-.performance-chart h3{font-size:14px;margin-bottom:12px}.perf-row{display:grid;grid-template-columns:76px 1fr 34px;gap:9px;align-items:center;margin:10px 0;font-size:12px;color:var(--mu)}.perf-track{height:9px;background:#202b24;border-radius:9px;overflow:hidden}.perf-fill{height:100%;background:linear-gradient(90deg,#1cae61,#2bff88);border-radius:9px;min-width:2px}.perf-value{text-align:right;color:#f3f7f4;font-weight:700}
-.player-result{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:10px}
-.player-result img{width:44px;height:50px;object-fit:cover;border-radius:8px;margin:0}
-.player-result .sm{width:18px;height:18px;object-fit:contain;display:inline;margin:0 4px 0 0}
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.compare-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px;text-align:center;min-width:0}.compare-card img{width:64px;height:64px;object-fit:cover;border-radius:50%}.compare-card h3{font-size:14px;min-height:36px}.compare-score{font-size:25px;font-weight:800;color:var(--g)}.compare-metric{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.compare-metric b{font-size:14px}.compare-metric .better{color:var(--g)}
-dialog{margin:auto auto 0;width:100%;max-width:480px;max-height:88%;background:#0a0f0c;color:#f3f7f4;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px}
+body{background:var(--bg);color:#f3f7f4;font:15px system-ui,sans-serif;padding-bottom:85px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+#app{max-width:520px;margin:auto;padding:12px}
+header{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{font-size:28px;font-weight:900;font-style:italic;color:var(--g);flex:1}
+.icon{background:var(--card);border:1px solid var(--line);padding:10px;border-radius:12px}
+h2{font-size:18px;margin:20px 0 12px}
+h3{font-size:15px;margin-bottom:8px}
+.card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin:8px 0;text-align:left}
+input,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin:7px 0}
+button.primary{background:var(--g);color:#06110a;border:0;border-radius:20px;padding:10px 17px;font-weight:800}
+.muted,small{color:var(--muted)}
+.green{color:var(--g)}
+.note{text-align:center;padding:18px;color:var(--muted)}
+.error{color:#ff8791}
+img{width:38px;height:38px;object-fit:contain;vertical-align:middle;margin-right:8px}
+.player{display:grid;grid-template-columns:45px 1fr auto;align-items:center;gap:8px}
+.player img{width:43px;height:48px;object-fit:cover;border-radius:8px}
+.match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px}
+.match img{display:block;margin:0 auto 5px}
+.score{font-size:25px;font-weight:900}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#080d09;border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:75px;background:none;border:0;color:var(--muted);font-size:11px}
+nav button.active{color:var(--g);font-weight:800}
+.hero{background:linear-gradient(130deg,#153522,#0b120d);border:1px solid #294a35;border-radius:18px;padding:17px;margin:10px 0}
+.hero b{font-size:22px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:9px 4px;border-bottom:1px solid var(--line)}
+dialog{margin:auto auto 0;width:100%;max-width:520px;max-height:90%;overflow:auto;background:#080e0a;color:white;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:15px}
 dialog::backdrop{background:#000b}
-</style><link rel="stylesheet" href="/transfers.css"><link rel="stylesheet" href="/home.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#03100b"><link rel="apple-touch-icon" href="/icon-192.png"></head><body>
-<div id="splash" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#2bff88"/><path d="M15 39L20 10h19l-1.4 7H26.5l-.8 5H34l-1.3 7h-8.2L23 39z"/><circle cx="36" cy="36" r="6"/></svg><b>FOOTLY</b></div>
-<div id="app"><header>
-<svg width="36" height="36" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#2bff88"/><path d="M15 39L20 10h19l-1.4 7H26.5l-.8 5H34l-1.3 7h-8.2L23 39z"/><circle cx="36" cy="36" r="6"/></svg>
-<div class="brand">FOOTLY</div><button class="ic" id="lang"></button><button class="ic" id="find" aria-label="Search">🔍</button><button class="ic" id="bell" aria-label="Favorite matches">🔔</button>
-</header><input id="q" hidden><main id="main"></main></div><nav id="nav"></nav><dialog id="dlg"></dialog>
+.close{float:right;background:#26352b;border:0;border-radius:10px;padding:8px}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="logo">FOOTLY</div>
+<button class="icon" id="language">AZ</button>
+<button class="icon" id="refresh">↻</button>
+</header>
+<main id="main"></main>
+</div>
+<nav id="nav"></nav>
+<dialog id="dialog"></dialog>
+
 <script>
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const W={tr:'Ana sayfa|Canlı|Ligler|Oyuncular|Favoriler|Profil|Canlı maçlar|Bugünün maçları|Sıradaki maçlar|Yükleniyor…|Gösterilecek veri yok.|Tekrar dene|Takip et|Takipten çık|Takım ara|Son güncelleme|Eski veri, yenilenemedi',
-az:'Əsas|Canlı|Liqalar|Futbolçular|Sevimlilər|Profil|Canlı oyunlar|Bugünün oyunları|Qarşıdakı oyunlar|Yüklənir…|Məlumat yoxdur.|Yenidən cəhd et|İzlə|İzləmədən çıx|Komanda axtar|Son yenilənmə|Köhnə məlumat, yenilənmədi',
-en:'Home|Live|Leagues|Players|Favorites|Profile|Live matches|Today’s matches|Upcoming matches|Loading…|No data to show.|Try again|Follow|Unfollow|Search teams|Last updated|Old data, refresh failed'};
-const K='home live leagues players fav profile lm td up load empty retry follow unfollow search updated stale'.split(' ');
-const LG=[[39,'Premier League'],[140,'La Liga'],[135,'Serie A'],[78,'Bundesliga'],[61,'Ligue 1'],[2,'Champions League'],[203,'Süper Lig'],[419,'Azərbaycan Premyer Liqası']];
-let lang='tr',fav=[],tab='home',lg=0,q='',lq='',sel='td',leagues=[];
-try{lang=localStorage.lang||lang;fav=JSON.parse(localStorage.fav||'[]')}catch{}
-const t=k=>k==='transfers'?(lang==='en'?'Transfers':'Transfer'):W[lang].split('|')[K.indexOf(k)];
-const save=()=>{try{localStorage.lang=lang;localStorage.fav=JSON.stringify(fav)}catch{}};
-const img=(src,c='')=>src?`<img class="${c}" src="${esc(src)}" alt="" loading="lazy">`:'';
-const note=(s,c='note')=>`<div class="${c}">${esc(s)}</div>`;
-async function get(u){let r,j;try{r=await fetch('/api/'+u,{signal:AbortSignal.timeout(15000)});j=await r.json()}catch{throw Error(tx('offline'))}if(!r.ok)throw Error(j.error);return j}
-const X={tr:{none:'Şu anda canlı maç yok',offline:'Sunucuya ulaşılamadı. Biraz sonra tekrar deneyin.',fin:'Biten maçlar',all:'Tümü',find:'Lig ara',subs:'Yedekler',na:'Henüz yayınlanmadı',st:'İstatistikler',lu:'Kadrolar',ev:'Olaylar'},
-az:{none:'Hazırda canlı oyun yoxdur',offline:'Serverə qoşulmaq olmadı. Bir az sonra yenidən cəhd edin.',fin:'Bitmiş oyunlar',all:'Hamısı',find:'Liqa axtar',subs:'Ehtiyatlar',na:'Hələ açıqlanmayıb',st:'Statistika',lu:'Heyətlər',ev:'Hadisələr'},
-en:{none:'No live matches right now',offline:'Cannot reach the server. Try again shortly.',fin:'Finished matches',all:'All',find:'Search leagues',subs:'Substitutes',na:'Not available yet',st:'Statistics',lu:'Lineups',ev:'Events'}};
-const tx=k=>X[lang][k];
-const stamp=j=>`<p class="${j.stale?'note err':'note'}">${j.stale?t('stale')+': '+esc(j.stale)+'<br>':''}${t('updated')}: ${new Date(j.updated).toLocaleTimeString()}</p>`;
-async function block(el,url,draw){
-  if(!el.innerHTML)el.innerHTML=note(t('load'));
-  try{const j=await get(url);if(!el.isConnected)return;el.innerHTML=(draw(j.data)||note(t('empty')))+stamp(j);el.ok=url}
-  catch(e){if(el.ok===url){el.querySelector('[data-old]')?.remove();el.insertAdjacentHTML('beforeend',`<p class="note err" data-old>${t('stale')}: ${esc(e.message)}</p>`);return}
-    el.load=()=>block(el,url,draw);
-    el.innerHTML=note(e.message,'note err')+`<div class="note"><button class="act" data-retry>${t('retry')}</button></div>`}
+
+let language='az';
+let page='home';
+let favorites=[];
+let leagues=[];
+let searchTimer;
+
+try{
+ language=localStorage.getItem('footly-lang')||'az';
+ favorites=JSON.parse(localStorage.getItem('footly-fav')||'[]');
+}catch{}
+
+const words={
+ az:{home:'Əsas',live:'Canlı',leagues:'Liqalar',players:'Futbolçular',favorites:'Sevimlilər',today:'Bugünkü oyunlar',upcoming:'Qarşıdakı oyunlar',livegames:'Canlı oyunlar',valuable:'Ən bahalı futbolçular',search:'Futbolçu axtar',empty:'Məlumat yoxdur',loading:'Yüklənir...',retry:'Yenidən yoxla',compare:'Futbolçuları müqayisə et',standings:'Turnir cədvəli',profile:'Futbolçu profili',age:'Yaş',position:'Mövqe',club:'Klub',value:'Bazar dəyəri',stats:'Statistika',back:'Geri'},
+ tr:{home:'Ana sayfa',live:'Canlı',leagues:'Ligler',players:'Oyuncular',favorites:'Favoriler',today:'Bugünün maçları',upcoming:'Yaklaşan maçlar',livegames:'Canlı maçlar',valuable:'En değerli futbolcular',search:'Futbolcu ara',empty:'Veri bulunamadı',loading:'Yükleniyor...',retry:'Tekrar dene',compare:'Oyuncuları karşılaştır',standings:'Puan durumu',profile:'Oyuncu profili',age:'Yaş',position:'Pozisyon',club:'Kulüp',value:'Piyasa değeri',stats:'İstatistikler',back:'Geri'},
+ en:{home:'Home',live:'Live',leagues:'Leagues',players:'Players',favorites:'Favorites',today:"Today's matches",upcoming:'Upcoming',livegames:'Live matches',valuable:'Most valuable players',search:'Search players',empty:'No data available',loading:'Loading...',retry:'Try again',compare:'Compare players',standings:'Standings',profile:'Player profile',age:'Age',position:'Position',club:'Club',value:'Market value',stats:'Statistics',back:'Back'}
+};
+const t=k=>words[language][k]||k;
+
+async function api(path){
+ const r=await fetch('/api/'+path);
+ const j=await r.json();
+ if(!r.ok)throw Error(j.error||'Server error');
+ return j;
 }
-const PLAY=['1H','HT','2H','ET','BT','P','SUSP','INT','LIVE'];
-function status(f){const s=f.fixture.status;
-  if(['1H','2H','ET'].includes(s.short))return s.elapsed+(s.extra?'+'+s.extra:'')+'’';
-  if(s.short==='HT'||s.short==='FT')return s.short;
-  if(s.short==='NS')return new Date(f.fixture.date).toLocaleString(lang,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-  return s.long}
-const side=x=>`<div>${img(x.logo)}<b>${esc(x.name)}</b></div>`;
-const match=f=>`<button class="card" data-m="${+f.fixture.id}"><small>${img(f.league.logo,'sm')}${esc(f.league.country)}, ${esc(f.league.name)}</small><div class="row">${side(f.teams.home)}<div><div class="score">${f.goals.home??'–'} : ${f.goals.away??'–'}</div><b class="${PLAY.includes(f.fixture.status.short)?'g':'mu'}">${esc(status(f))}</b></div>${side(f.teams.away)}</div></button>`;
-const mine=f=>fav.some(x=>x.id===f.teams.home.id||x.id===f.teams.away.id);
-const rank=f=>mine(f)?-1:(LG.findIndex(l=>l[0]===f.league.id)+1||99);
-const list=(d,n=60)=>d.filter(f=>!q||(f.teams.home.name+f.teams.away.name).toLowerCase().includes(q)).sort((a,b)=>rank(a)-rank(b)||a.fixture.timestamp-b.fixture.timestamp).slice(0,n).map(match).join('');
-const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
-const fx=n=>`fixtures?date=${day(n)}&tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)}`;
-function section(title,url,draw){const h=document.createElement('h2'),el=document.createElement('div');h.textContent=title;$('#main').append(h,el);el.load=()=>block(el,url,draw);el.load()}
-const DONE=['FT','AET','PEN','AWD','WO'],SOON=['NS','TBD'];
-const by=a=>f=>a.includes(f.fixture.status.short);
-const table=d=>{const l=d[0]?.league;return l&&l.standings.map(g=>`<div class="card"><table><tr><th>#</th><th>${esc(g[0]?.group)}</th><th>P</th><th>GD</th><th>Pts</th></tr>${g.map(r=>`<tr data-t="${+r.team.id}"><td>${+r.rank}</td><td>${img(r.team.logo,'sm')}${esc(r.team.name)}</td><td>${+r.all.played}</td><td>${+r.goalsDiff}</td><td><b>${+r.points}</b></td></tr>`).join('')}</table></div>`).join('')};
-function drawLeagues(){const el=$('#ll');if(!el)return;el.innerHTML=leagues.filter(x=>(x.country.name+' '+x.league.name).toLowerCase().includes(lq)).map(x=>`<button class="card" data-l="${+x.league.id}">${img(x.league.logo,'sm')}${esc(x.league.name)} <small>${esc(x.country.name)}</small></button>`).join('')||note(t('empty'))}
+function message(s,error=false){
+ return `<div class="note ${error?'error':''}">${esc(s)}</div>`;
+}
+function image(url){
+ return url?`<img src="${esc(url)}" loading="lazy" onerror="this.style.display='none'">`:'';
+}
+function dateString(offset=0){
+ const d=new Date();
+ d.setDate(d.getDate()+offset);
+ return d.toLocaleDateString('en-CA');
+}
+function money(v,currency='EUR'){
+ if(v===null||v===undefined||v==='')return '—';
+ if(typeof v==='string'){
+  const s=v.trim();
+  if(/[€$£]/.test(s)||/[a-z]/i.test(s)&&!/^[-+]?\d[\d.,]*$/.test(s))return s;
+ }
+ const n=Number(String(v).replace(/[^\d.-]/g,''));
+ if(!Number.isFinite(n)||n<=0)return '—';
+ const symbol=currency==='EUR'?'€':currency==='GBP'?'£':currency==='USD'?'$':currency+' ';
+ if(n>=1e9)return symbol+(n/1e9).toFixed(2)+'B';
+ if(n>=1e6)return symbol+(n/1e6).toFixed(2)+'M';
+ if(n>=1e3)return symbol+(n/1e3).toFixed(0)+'K';
+ return symbol+n.toLocaleString();
+}
+function nav(){
+ const items=['home','live','leagues','players','favorites'];
+ $('#nav').innerHTML=items.map(k=>
+ `<button data-page="${k}" class="${page===k?'active':''}">${t(k)}</button>`
+ ).join('');
+}
 function render(){
-  const m=$('#main');m.innerHTML='';document.body.classList.toggle('tc-on',tab==='transfers');
-  $('#lang').textContent=lang.toUpperCase();$('#q').placeholder=t('search');
-  $('#nav').innerHTML=['home','live','transfers','leagues','players','fav','profile'].map(k=>`<button class="${k===tab?'on':''}" data-go="${k}">${t(k)}</button>`).join('');
-  const live=n=>d=>list(d,n)||note(tx('none'));
-  if(tab==='transfers'){window.TransferCenter?.render(m)}
-  else if(tab==='live')section(t('lm'),'live',live(1000));
-  else if(tab==='home'){window.Home?.render(m)
-  }else if(tab==='leagues'&&!lg){
-    m.innerHTML=`<h2>${t('leagues')}</h2><input id="lq" placeholder="${tx('find')}" value="${esc(lq)}"><div id="ll"></div>`;
-    if(leagues.length)drawLeagues();else block($('#ll'),'leagues',d=>{leagues=d.sort((a,b)=>rank({...a,teams:{home:{},away:{}}})-rank({...b,teams:{home:{},away:{}}})||a.country.name.localeCompare(b.country.name));setTimeout(drawLeagues);return' '});
-  }else if(tab==='leagues'){
-    const x=leagues.find(v=>v.league.id===lg);
-    m.innerHTML=`<button class="act" data-l="0">← ${t('leagues')}</button><h2>${img(x.league.logo,'sm')}${esc(x.league.name)}</h2>`;
-    section(t('td'),fx(0),d=>list(d.filter(f=>f.league.id===lg),1000));
-    section('','standings?league='+lg,table);
-  }else if(tab==='players'){
-    m.innerHTML=`<h2>${lang==='az'?'Futbolçu axtar':lang==='en'?'Search players':'Futbolcu ara'}</h2><input id="pq" placeholder="${lang==='az'?'Futbolçu adı yaz...':lang==='en'?'Enter player name...':'Oyuncu adı yaz...'}"><div id="pr"></div><div class="profile-section"><h2>${lang==='az'?'Futbolçuları müqayisə et':lang==='en'?'Compare players':'Oyuncuları karşılaştır'}</h2><p class="mu">${lang==='az'?'İki futbolçunun cari mövsüm göstəricilərini müqayisə et.':lang==='en'?'Compare two players’ current-season stats.':'İki oyuncunun güncel sezon istatistiklerini karşılaştır.'}</p><input id="cmp1" placeholder="${lang==='az'?'Birinci futbolçu':'First player'}"><input id="cmp2" placeholder="${lang==='az'?'İkinci futbolçu':'Second player'}"><button class="act" data-compare>${lang==='az'?'Müqayisə et':lang==='en'?'Compare':'Karşılaştır'}</button><div id="cmpout"></div></div><div class="profile-section"><h2>${lang==='az'?'Ən bahalı futbolçular':lang==='en'?'Most valuable players':'En değerli futbolcular'}</h2><div id="tmrank">${note(lang==='az'?'Bazar dəyərləri yüklənir…':'Loading market values…')}</div></div>`;
-    loadMarketRanking();
-  }else if(tab==='profile'){const box=document.createElement('div');m.append(box);Community.mount(box,null)}
-  else m.innerHTML=`<h2>${t(tab)}</h2>`+(fav.length?fav.map(x=>`<button class="card" data-t="${+x.id}">${img(x.logo,'sm')}${esc(x.name)}</button>`).join(''):note(t('empty')));
+ nav();
+ const m=$('#main');
+ m.innerHTML='';
+ if(page==='home')home();
+ if(page==='live')live();
+ if(page==='leagues')leaguePage();
+ if(page==='players')playerPage();
+ if(page==='favorites')favoritePage();
 }
-const open=html=>{$('#dlg').innerHTML='<button class="act" data-x>✕</button><div>'+html+'</div>';if(!$('#dlg').open)$('#dlg').showModal();return $('#dlg').lastChild};
-function showMatch(id){const root=open('<div></div><div></div>'),el=root.children[0];Community.mount(root.children[1],id);root.load=el.load=()=>block(el,'match?id='+id,d=>{const f=d[0];if(!f)return'';
-  const st=f.statistics||[],ev=f.events||[],lu=f.lineups||[];
-  const val=type=>st[1]?.statistics.find(x=>x.type===type)?.value??'–';
-  const pl=p=>`<button class="card" data-p="${+p.player.id}">${esc(p.player.number)} ${esc(p.player.name)}</button>`;
-  return match(f)+`<p class="mu">${esc(f.fixture.status.long)}<br>${new Date(f.fixture.date).toLocaleString(lang)}<br>${esc(f.fixture.venue?.name)}</p>`+
-  `<h2>${tx('st')}</h2>`+(st.length?matchExtras.stats(st):note(tx('na')))+matchExtras.google(f)+
-  (ev.length?`<h2>${tx('ev')}</h2>`+ev.map(e=>`<p>${+e.time.elapsed}${e.time.extra?'+'+ +e.time.extra:''}’ ${esc(e.detail)}: ${esc(e.player.name)} (${esc(e.team.name)})</p>`).join(''):'')+
-  `<h2>${tx('lu')}</h2>`+(lu.length?lu.map(l=>`<h2 data-t="${+l.team.id}">${img(l.team.logo,'sm')}${esc(l.team.name)} ${esc(l.formation)}</h2>`+(l.startXI||[]).map(pl).join('')+((l.substitutes||[]).length?`<p class="mu">${tx('subs')}</p>`+l.substitutes.map(pl).join(''):'')).join(''):note(tx('na')))});el.load()}
-let team;
-function showTeam(id){open('<div></div><div></div>');const [a,b]=$('#dlg').lastChild.children;
-  block(a,'team?id='+id,d=>{const x=d[0];if(!x)return'';team={id:x.team.id,name:x.team.name,logo:x.team.logo};
-    return img(x.team.logo)+`<h2>${esc(x.team.name)}</h2><p>${esc(x.team.country)}, ${esc(x.team.founded)}<br>${esc(x.venue?.name)}</p><button class="act" data-f>${t(fav.some(v=>v.id===team.id)?'unfollow':'follow')}</button>`});
-  block(b,'squad?id='+id,d=>d[0]?.players.map(p=>`<button class="card" data-p="${+p.id}">${img(p.photo,'sm')}${esc(p.name)} <small>${esc(p.position)}</small></button>`).join(''))}
-const P={tr:{age:'Yaş',nationality:'Uyruk',height:'Boy',weight:'Kilo',position:'Mevki',number:'Numara',birth:'Doğum tarihi',s:'Sezon istatistikleri',tf:'Transfer geçmişi',tp:'Kupalar',g:'Maç, gol, asist',c:'Sarı, kırmızı kart',r:'Puan'},
-az:{age:'Yaş',nationality:'Milliyyət',height:'Boy',weight:'Çəki',position:'Mövqe',number:'Nömrə',birth:'Doğum tarixi',s:'Mövsüm statistikası',tf:'Transfer tarixçəsi',tp:'Kuboklar',g:'Oyun, qol, asist',c:'Sarı, qırmızı vərəqə',r:'Reytinq'},
-en:{age:'Age',nationality:'Nationality',height:'Height',weight:'Weight',position:'Position',number:'Number',birth:'Birth date',s:'Season statistics',tf:'Transfer history',tp:'Trophies',g:'Games, goals, assists',c:'Yellow, red cards',r:'Rating'}};
-function seasonPerformanceChart(games,goals,language){
-  const labels=language==='az'?['Oyunlar','Qollar','Assistlər']:language==='en'?['Appearances','Goals','Assists']:['Maçlar','Goller','Asistler'];
-  const vals=[Number(games.appearences)||0,Number(goals.total)||0,Number(goals.assists)||0];
-  const max=Math.max(1,...vals);
-  const title=language==='az'?'Mövsüm performansı':language==='en'?'Season performance':'Sezon performansı';
-  return `<div class="performance-chart"><h3>${title}</h3>${vals.map((v,i)=>`<div class="perf-row"><span>${labels[i]}</span><div class="perf-track"><div class="perf-fill" style="width:${Math.max(v?2:0,v/max*100)}%"></div></div><b class="perf-value">${v}</b></div>`).join('')}<small>${language==='az'?'Cari mövsümün ümumi göstəriciləri':'Season totals · appearances, goals and assists'}</small></div>`;
+function section(title,content){
+ return `<h2>${title}</h2>${content}`;
 }
-function moneyNumber(v){if(typeof v==='number')return v;const s=String(v||'').toLowerCase().replace(/,/g,'.');const m=s.match(/([0-9]+(?:\.[0-9]+)?)\s*(bn|b|mio\.?|m|th\.?|k)?/);if(!m)return 0;const n=+m[1],u=m[2]||'';return n*(u.startsWith('bn')||u==='b'?1e9:u.startsWith('m')?1e6:u.startsWith('k')||u.startsWith('th')?1e3:1)}
-function valueChart(hist){const vals=hist.map(x=>moneyNumber(x.value||x.display)).filter(x=>x>0);if(vals.length<2)return'';const max=Math.max(...vals),min=Math.min(...vals),pts=vals.map((v,i)=>`${12+i*(276/(vals.length-1))},${94-(v-min)/(max-min||1)*72}`).join(' ');return `<svg class="value-chart" viewBox="0 0 300 110" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#2bff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="10" y1="96" x2="290" y2="96" stroke="#26352b"/></svg>`}
-async function loadMarketRanking(){const out=$('#tmrank');if(!out)return;try{const j=await get('tm-ranking'),d=j.data||{};const rows=Array.isArray(d)?d:(d.players||d.data||d.ranking||[]);out.innerHTML=rows.slice(0,20).map((x,i)=>{const p=x.player||x;const id=p.player_id||p.id;return `<button class="card player-result" data-tc-player="${+id}"><span class="mu">${i+1}</span>${img(p.image||p.photo||p.player_image)}<span><b>${esc(p.name||p.player_name||'Unknown')}</b><br><small>${esc(p.club?.name||p.club_name||'')}</small></span><b class="g">${esc(x.market_value?.display||x.market_value||x.value||'—')}</b></button>`}).join('')||note(lang==='az'?'Bazar dəyəri siyahısı hazırda mövcud deyil.':'Market value ranking is currently unavailable.')}catch(e){out.innerHTML=note(lang==='az'?'Bazar dəyərləri yüklənmədi. Server/API bağlantısını yoxlayın.':'Could not load market values. Check the server/API connection.','note err')}}
-function showPlayer(id){const root=open('<div></div><div></div><div></div><div></div><div></div><div></div>'),L=P[lang],n=v=>esc(v??'—');
-  const part=(i,url,draw)=>{const el=root.children[i];el.load=()=>block(el,url+'?id='+id,draw);el.load()};
-  part(0,'player',d=>{const p=d[0]?.player;if(!p)return'';const club=d[0]?.statistics?.[0]?.team?.name||'';return `<div class="player-hero">${img(p.photo)}<div><h2>${esc(p.name)}</h2><p class="player-meta">${esc(p.nationality||'')} ${club?'· '+esc(club):''}</p><p class="player-meta">${esc(p.position||'')} ${p.age?'· '+esc(p.age)+' '+L.age:''}</p><p class="player-meta">${p.number?'#'+esc(p.number):''}</p></div></div><div class="card"><p>${L.birth}: ${n(p.birth?.date)}</p><p>${L.height}: ${n(p.height)} · ${L.weight}: ${n(p.weight)}</p></div>`});
-  part(1,'stats',d=>{const rows=d[0]?.statistics||[];if(!rows.length)return'';const x=rows[0],games=x.games||{},goals=x.goals||{},cards=x.cards||{};return `<div class="profile-section"><h2>${L.s}</h2><p class="mu">${esc(x.league?.name||'')} · ${esc(x.league?.season||'')}</p><div class="stat-grid"><div class="stat-tile"><b>${n(games.appearences)}</b><small>${lang==='az'?'Oyun':lang==='en'?'Apps':'Maç'}</small></div><div class="stat-tile"><b>${n(goals.total)}</b><small>${lang==='az'?'Qol':'Goals'}</small></div><div class="stat-tile"><b>${n(goals.assists)}</b><small>${lang==='az'?'Assist':'Assists'}</small></div><div class="stat-tile"><b>${n(games.minutes)}</b><small>${lang==='az'?'Dəqiqə':'Minutes'}</small></div><div class="stat-tile"><b>${n(cards.yellow)}</b><small>${lang==='az'?'Sarı kart':'Yellow'}</small></div><div class="stat-tile"><b>${n(cards.red)}</b><small>${lang==='az'?'Qırmızı kart':'Red'}</small></div></div>${seasonPerformanceChart(games,goals,lang)}<div class="card">${L.r}: <b class="g">${games.rating?(+games.rating).toFixed(2):'—'}</b></div></div>`});
-  part(2,'transfers',d=>d[0]?.transfers?.length&&`<div class="profile-section"><h2>${L.tf}</h2></div>`+[...d[0].transfers].sort((a,b)=>String(b.date).localeCompare(a.date)).map(x=>`<div class="card"><small>${esc(x.date)} · ${esc(x.type&&x.type!=='N/A'?x.type:'')}</small><br><b>${esc(x.teams.out.name)} → ${esc(x.teams.in.name)}</b></div>`).join(''));
-  const recentBox=root.children[5];let recentLimit=5;
-  async function loadRecent(limit=recentLimit){recentLimit=limit;recentBox.innerHTML=`<div class="profile-section"><h2>${lang==='az'?'Son oyunlar':lang==='en'?'Recent matches':'Son maçlar'}</h2><div style="display:flex;gap:8px;margin:8px 0 12px"><button class="act ${limit===5?'sel':''}" data-recent="5">${lang==='az'?'Son 5 oyun':'Last 5'}</button><button class="act ${limit===10?'sel':''}" data-recent="10">${lang==='az'?'Son 10 oyun':'Last 10'}</button></div>${note(lang==='az'?'Oyunlar yüklənir…':'Loading matches…')}</div>`;try{const j=await get('player-recent?id='+id+'&last='+limit),rows=j.data||[];const body=rows.map(x=>{const f=x.fixture||{},teams=x.teams||{},g=x.goals||{},home=teams.home||{},away=teams.away||{},date=f.date?new Date(f.date).toLocaleDateString(lang==='az'?'az-AZ':lang==='en'?'en-GB':'tr-TR'):'—',score=(g.home??'-')+' : '+(g.away??'-'),status=f.status?.short||'';return `<div class="card"><small>${esc(date)} · ${esc(x.league?.name||'')} · ${esc(status)}</small><div class="row" style="grid-template-columns:1fr auto 1fr;margin-top:8px"><span>${img(home.logo,'sm')}${esc(home.name||'Home')}</span><b class="score">${esc(score)}</b><span>${img(away.logo,'sm')}${esc(away.name||'Away')}</span></div><button class="act" data-pmatch="${+f.id}">${lang==='az'?'Bu oyundakı statistika':'Match performance'}</button><div id="pm-${+f.id}"></div></div>`}).join('');recentBox.innerHTML=`<div class="profile-section"><h2>${lang==='az'?'Son oyunlar':lang==='en'?'Recent matches':'Son maçlar'}</h2><div style="display:flex;gap:8px;margin:8px 0 12px"><button class="act ${limit===5?'sel':''}" data-recent="5">${lang==='az'?'Son 5 oyun':'Last 5'}</button><button class="act ${limit===10?'sel':''}" data-recent="10">${lang==='az'?'Son 10 oyun':'Last 10'}</button></div>${body||note(lang==='az'?'Son oyun məlumatı tapılmadı.':'No recent matches found.')}</div>`}catch(e){recentBox.innerHTML=`<div class="profile-section"><h2>${lang==='az'?'Son oyunlar':'Recent matches'}</h2><button class="act" data-recent="5">Last 5</button> <button class="act" data-recent="10">Last 10</button>${note(esc(e.message),'note err')}</div>`}}
-  recentBox.addEventListener('click',async e=>{const b=e.target.closest('[data-recent],[data-pmatch]');if(!b)return;if(b.dataset.recent){loadRecent(+b.dataset.recent);return}const fixture=b.dataset.pmatch,out=recentBox.querySelector('#pm-'+fixture);b.disabled=true;b.textContent=lang==='az'?'Yüklənir…':'Loading…';try{const j=await get(`player-match-stats?id=${id}&fixture=${fixture}`),row=(j.data||[])[0],st=row?.statistics?.[0]||{},g=st.goals||{},games=st.games||{},shots=st.shots||{},passes=st.passes||{},tackles=st.tackles||{},duels=st.duels||{},dribbles=st.dribbles||{},cards=st.cards||{};if(!row){out.innerHTML=note(lang==='az'?'Bu oyun üçün fərdi statistika mövcud deyil.':'Individual stats are unavailable for this match.');return}const items=[[lang==='az'?'Reytinq':'Rating',games.rating??'—'],[lang==='az'?'Dəqiqə':'Minutes',games.minutes??'—'],[lang==='az'?'Qol':'Goals',g.total??0],[lang==='az'?'Assist':'Assists',g.assists??0],[lang==='az'?'Zərbələr':'Shots',shots.total??'—'],[lang==='az'?'Qapıya zərbə':'On target',shots.on??'—'],[lang==='az'?'Açar ötürmə':'Key passes',passes.key??'—'],[lang==='az'?'Dəqiq ötürmə':'Pass accuracy',passes.accuracy??'—'],[lang==='az'?'Müdaxilə':'Tackles',tackles.total??'—'],[lang==='az'?'Qazanılan duel':'Duels won',duels.won??'—'],[lang==='az'?'Uğurlu driblinq':'Successful dribbles',dribbles.success??'—'],[lang==='az'?'Sarı kart':'Yellow cards',cards.yellow??0],[lang==='az'?'Qırmızı kart':'Red cards',cards.red??0]];out.innerHTML=`<div class="stat-grid">${items.map(([k,v])=>`<div class="stat-tile"><b>${esc(v)}</b><small>${esc(k)}</small></div>`).join('')}</div><small class="mu">${lang==='az'?'Mənbə: oyun statistikası API-si':'Source: match statistics API'}</small>`}catch(err){out.innerHTML=note(esc(err.message),'note err')}finally{b.disabled=false;b.textContent=lang==='az'?'Bu oyundakı statistika':'Match performance'}});
-  loadRecent(5);
-  part(3,'trophies',d=>d.length&&`<div class="profile-section"><h2>${L.tp}</h2></div>`+d.map(x=>`<div class="card">${esc(x.league)} <small>${esc(x.season)}</small><br>${esc(x.place)}</div>`).join(''));
-  const valueTitle=lang==='az'?'Bazar dəyəri':lang==='en'?'Market value':'Piyasa değeri',valueBox=root.children[4];
-  valueBox.innerHTML=`<div class="value-panel"><small>${valueTitle} · TRANSFERMARKT</small><div class="value-number">…</div><p class="mu">${lang==='az'?'Bazar dəyəri yüklənir…':'Loading market value…'}</p></div>`;
-  (async()=>{try{const name=root.children[0].querySelector('h2')?.textContent||'';const found=await get('tm-search?q='+encodeURIComponent(name));const norm=x=>String(x||'').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();const candidates=found.data?.players||[];const hit=candidates.find(x=>norm(x.name)===norm(name))||candidates.find(x=>norm(x.name).includes(norm(name))||norm(name).includes(norm(x.name)));if(!hit){valueBox.innerHTML=`<div class="value-panel"><small>${valueTitle} · TRANSFERMARKT</small><div class="value-number">—</div><p class="mu">${lang==='az'?'Bu futbolçu üçün bazar dəyəri tapılmadı.':'No market value found for this player.'}</p></div>`;return}const detail=await get('tm-player?id='+encodeURIComponent(hit.player_id)),v=detail.data||{},mv=v.market_value||{},prev=v.previous_market_value||{},high=v.highest_market_value||{},hist=(v.market_value_history||[]).slice(-8);valueBox.innerHTML=`<div class="value-panel"><small>${valueTitle} · TRANSFERMARKT</small><div class="value-number">${esc(mv.display||'—')}</div><p class="mu">${lang==='az'?'Son yenilənmə: ':'Last update: '}${esc(mv.determined||'—')}</p><div class="stat-grid"><div class="stat-tile"><b>${esc(prev.display||'—')}</b><small>${lang==='az'?'Əvvəlki':'Previous'}</small></div><div class="stat-tile"><b>${esc(high.display||'—')}</b><small>${lang==='az'?'Karyera maksimumu':'Career high'}</small></div><div class="stat-tile"><b>${hist.length}</b><small>${lang==='az'?'Tarixçə qeydi':'History points'}</small></div></div>${valueChart(hist)}${hist.length?`<table>${hist.slice().reverse().map(x=>`<tr><td>${esc(x.date||'')}</td><td><b>${esc(x.display||'')}</b></td><td>${esc(x.club?.name||'')}</td></tr>`).join('')}</table>`:''}<p class="mu" style="margin-top:10px">${lang==='az'?'Mənbə: Transfermarkt məlumat xidməti.':'Source: Transfermarkt data service.'}</p></div>`}catch(err){valueBox.innerHTML=`<div class="value-panel"><small>${valueTitle} · TRANSFERMARKT</small><div class="value-number">—</div><p class="mu">${esc(err.message)}</p></div>`}})();
+async function home(){
+ const m=$('#main');
+ m.innerHTML=`<div class="hero"><b>FOOTLY</b><p class="muted">Football lives here.</p></div>
+ <div id="livebox">${message(t('loading'))}</div>
+ <div id="todaybox"></div>
+ <div id="rankbox"></div>`;
+ loadMatches($('#livebox'),'live',true);
+ loadMatches($('#todaybox'),'fixtures?date='+dateString()+'&tz='+encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone),false);
+ loadRanking($('#rankbox'));
 }
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button,[data-t]');if(!b)return;const d=b.dataset;
-  if('compare' in d){comparePlayers();return}
-  if('x' in d)return $('#dlg').close();
-  if(d.s){sel=d.s;return render()}if(d.l){lg=+d.l;return render()}
-  if(d.m)return showMatch(d.m);if(d.t)return showTeam(d.t);if(d.p)return showPlayer(d.p);
-  if('f' in d){fav=fav.some(v=>v.id===team.id)?fav.filter(v=>v.id!==team.id):[...fav,team];save();b.textContent=t(fav.some(v=>v.id===team.id)?'unfollow':'follow');return render()}
-  if(d.go){tab=d.go;lg=0;return render()}
-  if('retry' in d)return b.parentElement.parentElement.load?.();
-  if(b.id==='lang'){lang={tr:'az',az:'en',en:'tr'}[lang];save();render()}
-  if(b.id==='find'){const i=$('#q');i.hidden=!i.hidden;q=i.value='';if(!i.hidden){tab='home';i.focus()}render()}
-  if(b.id==='bell')block(open(''),fx(0),d=>list(d.filter(mine)));
-});
+async function live(){
+ const m=$('#main');
+ m.innerHTML=section(t('livegames'),`<div id="livebox">${message(t('loading'))}</div>`);
+ loadMatches($('#livebox'),'live',true);
+}
+async function loadMatches(el,path,isLive){
+ try{
+  const j=await api(path);
+  const rows=j.data||[];
+  if(!rows.length){el.innerHTML=message(t('empty'));return;}
+  el.innerHTML=rows.map(f=>{
+   const h=f.teams?.home||{},a=f.teams?.away||{};
+   const s=f.fixture?.status||{};
+   const active=['1H','2H','HT','ET','P','LIVE'].includes(s.short);
+   return `<button class="card" data-match="${Number(f.fixture.id)}">
+    <small>${esc(f.league?.name||'')} · ${esc(f.league?.country||'')}</small>
+    <div class="match">
+     <div>${image(h.logo)}<b>${esc(h.name)}</b></div>
+     <div><div class="score">${f.goals?.home??'-'} : ${f.goals?.away??'-'}</div><small class="${active?'green':''}">${esc(s.elapsed?s.elapsed+"'":s.long||'')}</small></div>
+     <div>${image(a.logo)}<b>${esc(a.name)}</b></div>
+    </div>
+   </button>`;
+  }).join('');
+ }catch(e){el.innerHTML=message(e.message,true);}
+}
+async function loadRanking(el){
+ try{
+  const j=await api('tm-ranking');
+  const d=j.data||{};
+  const rows=Array.isArray(d)?d:d.players||d.data||d.ranking||[];
+  if(!rows.length){el.innerHTML=message(t('empty'));return;}
+  el.innerHTML=section(t('valuable'),rows.slice(0,25).map((x,i)=>{
+   const p=x.player&&typeof x.player==='object'?x.player:x;
+   const name=(typeof x.player==='string'?x.player:null)||p.name||p.player_name||x.name||'Unknown';
+   const id=x.player_id||p.player_id||p.id;
+   const club=typeof x.club==='string'?x.club:x.club?.name||p.club?.name||x.club_name||'';
+   const raw=x.market_value_text||x.market_value?.display||p.market_value?.display||x.market_value||x.value;
+   const val=typeof raw==='object'?(raw.display||raw.value||'—'):money(raw,x.currency||'EUR');
+   const photo=x.image||p.image||p.photo||p.player_image;
+   return `<button class="card player" data-tm="${esc(id||'')}">
+    <b class="muted">${i+1}</b>${image(photo)}
+    <span><b>${esc(name)}</b><br><small>${esc(club)}</small></span>
+    <b class="green">${esc(val)}</b>
+   </button>`;
+  }).join(''));
+ }catch(e){el.innerHTML=message(e.message,true);}
+}
+async function leaguePage(){
+ const m=$('#main');
+ m.innerHTML=section(t('leagues'),`<div id="leaguebox">${message(t('loading'))}</div>`);
+ try{
+  const j=await api('leagues');
+  leagues=j.data||[];
+  $('#leaguebox').innerHTML=leagues.map(x=>
+   `<button class="card" data-league="${Number(x.league.id)}">
+   ${image(x.league.logo)}<b>${esc(x.league.name)}</b><br><small>${esc(x.country.name)}</small>
+   </button>`
+  ).join('');
+ }catch(e){$('#leaguebox').innerHTML=message(e.message,true);}
+}
+async function showLeague(id){
+ const x=leagues.find(v=>Number(v.league.id)===Number(id));
+ const d=$('#dialog');
+ d.innerHTML=`<button class="close" data-close>✕</button><h2>${esc(x?.league.name||'League')}</h2><div id="standings">${message(t('loading'))}</div>`;
+ d.showModal();
+ try{
+  const j=await api('standings?league='+id);
+  const rows=j.data?.[0]?.league?.standings?.[0]||[];
+  $('#standings').innerHTML=rows.length?
+   `<h3>${t('standings')}</h3><table><tr><th>#</th><th>Klub</th><th>O</th><th>GD</th><th>PTS</th></tr>`+
+   rows.map(r=>`<tr><td>${r.rank}</td><td>${image(r.team.logo)}${esc(r.team.name)}</td><td>${r.all.played}</td><td>${r.goalsDiff}</td><td><b>${r.points}</b></td></tr>`).join('')+'</table>'
+   :message(t('empty'));
+ }catch(e){$('#standings').innerHTML=message(e.message,true);}
+}
+function playerPage(){
+ const m=$('#main');
+ m.innerHTML=section(t('search'),`<input id="player-search" placeholder="${t('search')}"><div id="player-results"></div>`)
+ +section(t('compare'),`<input id="compare-a" placeholder="1-ci futbolçu"><input id="compare-b" placeholder="2-ci futbolçu"><button class="primary" id="compare-button">Müqayisə et</button><div id="compare-result"></div>`)
+ +`<div id="rankbox"></div>`;
+ loadRanking($('#rankbox'));
+}
+async function searchPlayers(q){
+ const out=$('#player-results');
+ if(!q||q.length<2){out.innerHTML='';return;}
+ out.innerHTML=message(t('loading'));
+ try{
+  const year=new Date().getFullYear();
+  const j=await api('player-search?q='+encodeURIComponent(q)+'&season='+year);
+  const rows=j.data||[];
+  out.innerHTML=rows.map(x=>{
+   const p=x.player||{};
+   return `<button class="card player" data-player="${Number(p.id)}">
+   ${image(p.photo)}<span><b>${esc(p.name)}</b><br><small>${esc(x.statistics?.[0]?.team?.name||'')}</small></span><span>›</span>
+   </button>`;
+  }).join('')||message(t('empty'));
+ }catch(e){out.innerHTML=message(e.message,true);}
+}
+async function showPlayer(id){
+ const d=$('#dialog');
+ d.innerHTML=`<button class="close" data-close>✕</button><div id="player-profile">${message(t('loading'))}</div>`;
+ d.showModal();
+ try{
+  const [profile,stats,tm]=await Promise.allSettled([
+   api('player?id='+id),
+   api('stats?id='+id),
+   api('tm-player?id='+id)
+  ]);
+  const p=profile.status==='fulfilled'?(profile.value.data?.[0]?.player||{}):{};
+  const s=stats.status==='fulfilled'?(stats.value.data?.[0]?.statistics?.[0]||{}):{};
+  const tmdata=tm.status==='fulfilled'?tm.value.data:{};
+  const value=tmdata.market_value?.display||tmdata.market_value_text||'—';
+  $('#player-profile').innerHTML=`
+   <div class="hero">${image(p.photo)}<h2>${esc(p.name||'Player')}</h2><p>${esc(p.nationality||'')}</p></div>
+   <div class="statgrid">
+    <div class="stat"><small>${t('age')}</small><b>${esc(p.age||'—')}</b></div>
+    <div class="stat"><small>${t('position')}</small><b>${esc(s.games?.position||'—')}</b></div>
+    <div class="stat"><small>${t('value')}</small><b>${esc(value)}</b></div>
+   </div>
+   <h2>${t('stats')}</h2>
+   <div class="card">
+    Oyun: <b class="green">${s.games?.appearences??0}</b><br>
+    Qol: <b class="green">${s.goals?.total??0}</b><br>
+    Assist: <b class="green">${s.goals?.assists??0}</b><br>
+    Sarı kart: ${s.cards?.yellow??0}<br>
+    Qırmızı kart: ${s.cards?.red??0}
+   </div>`;
+ }catch(e){$('#player-profile').innerHTML=message(e.message,true);}
+}
+function favoritePage(){
+ const m=$('#main');
+ m.innerHTML=section(t('favorites'),favorites.length?favorites.map(x=>
+  `<button class="card player" data-team="${Number(x.id)}">${image(x.logo)}<b>${esc(x.name)}</b></button>`
+ ).join(''):message(t('empty')));
+}
 async function comparePlayers(){
- const a=$('#cmp1')?.value.trim(),b=$('#cmp2')?.value.trim(),out=$('#cmpout');
- if(!a||!b){out.innerHTML=note(lang==='az'?'İki futbolçunun adını daxil et.':'Enter both player names.','note err');return}
- if(a.toLowerCase()===b.toLowerCase()){out.innerHTML=note(lang==='az'?'İki fərqli futbolçu seç.':'Choose two different players.','note err');return}
- out.innerHTML=note(lang==='az'?'Futbolçuların statistikası yüklənir…':'Loading player statistics…');
- const norm=v=>String(v||'').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
- async function find(name){const j=await get('player-search?q='+encodeURIComponent(name));const rows=j.data||[];return rows.find(x=>norm(x.player?.name)===norm(name))||rows.find(x=>norm(x.player?.name).includes(norm(name)))||rows[0]}
- async function load(name){const hit=await find(name);if(!hit?.player?.id)throw Error('Player not found: '+name);const j=await get('stats?id='+hit.player.id);const rows=j.data||[];let apps=0,goals=0,assists=0,minutes=0,ratingSum=0,ratingApps=0;for(const row of rows){const st=row.statistics||{};const g=st.games||{},gl=st.goals||{};apps+=Number(g.appearences)||0;goals+=Number(gl.total)||0;assists+=Number(gl.assists)||0;minutes+=Number(g.minutes)||0;const rt=Number(g.rating);if(Number.isFinite(rt)&&rt>0){const n=Number(g.appearences)||1;ratingSum+=rt*n;ratingApps+=n}}return{player:hit.player,apps,goals,assists,minutes,rating:ratingApps?ratingSum/ratingApps:null}}
- try{const [x,y]=await Promise.all([load(a),load(b)]);const metrics=[['Rating',x.rating?.toFixed(2)??'—',y.rating?.toFixed(2)??'—',x.rating,y.rating], [lang==='az'?'Oyun':'Apps',x.apps,y.apps,x.apps,y.apps],[lang==='az'?'Qol':'Goals',x.goals,y.goals,x.goals,y.goals],[lang==='az'?'Assist':'Assists',x.assists,y.assists,x.assists,y.assists],[lang==='az'?'Dəqiqə':'Minutes',x.minutes,y.minutes,x.minutes,y.minutes]];out.innerHTML=`<div class="compare-grid"><div class="compare-card">${img(x.player.photo)}<h3>${esc(x.player.name)}</h3><small>${esc(x.player.nationality||'')}</small></div><div class="compare-card">${img(y.player.photo)}<h3>${esc(y.player.name)}</h3><small>${esc(y.player.nationality||'')}</small></div></div>${metrics.map(([label,v1,v2,n1,n2])=>`<div class="compare-metric"><b class="${Number(n1)>Number(n2)?'better':''}">${esc(v1)}</b><span>${esc(label)}</span><b class="${Number(n2)>Number(n1)?'better':''}">${esc(v2)}</b></div>`).join('')}<small class="mu">${lang==='az'?'Mənbə: cari mövsüm futbol API-si. Müxtəlif liqaların göstəriciləri cəmlənə bilər.':'Source: current-season football API. Stats across competitions may be aggregated.'}</small>`}catch(e){out.innerHTML=note(esc(e.message),'note err')}
+ const a=$('#compare-a').value.trim(),b=$('#compare-b').value.trim();
+ const out=$('#compare-result');
+ if(!a||!b){out.innerHTML=message('İki futbolçunun adını yaz.');return;}
+ out.innerHTML=message(t('loading'));
+ try{
+  const [x,y]=await Promise.all([
+   api('player-search?q='+encodeURIComponent(a)+'&season='+new Date().getFullYear()),
+   api('player-search?q='+encodeURIComponent(b)+'&season='+new Date().getFullYear())
+  ]);
+  const p=x.data?.[0]?.player,q=y.data?.[0]?.player;
+  if(!p||!q){out.innerHTML=message(t('empty'));return;}
+  const [sx,sy]=await Promise.all([
+   api('stats?id='+p.id),api('stats?id='+q.id)
+  ]);
+  const a1=sx.data?.[0]?.statistics?.[0]||{};
+  const b1=sy.data?.[0]?.statistics?.[0]||{};
+  out.innerHTML=`<div class="card"><b>${esc(p.name)}</b> — ${a1.games?.appearences||0} oyun, ${a1.goals?.total||0} qol, ${a1.goals?.assists||0} assist</div>
+  <div class="card"><b>${esc(q.name)}</b> — ${b1.games?.appearences||0} oyun, ${b1.goals?.total||0} qol, ${b1.goals?.assists||0} assist</div>`;
+ }catch(e){out.innerHTML=message(e.message,true);}
 }
-let playerTimer;
-document.addEventListener('input',e=>{if(e.target.id==='lq'){lq=e.target.value.toLowerCase();drawLeagues()}if(e.target.id==='pq'){clearTimeout(playerTimer);const q=e.target.value.trim(),out=$('#pr');if(q.length<2){out.innerHTML=note(lang==='az'?'Axtarış üçün ən azı 2 hərf yaz.':'Enter at least 2 characters to search.');return}out.innerHTML=note(t('load'));playerTimer=setTimeout(async()=>{try{const j=await get('player-search?q='+encodeURIComponent(q));out.innerHTML=j.data.map(x=>{const v=x.player;return `<button class="card" data-p="${+v.id}">${img(v.photo,'sm')}<b>${esc(v.name)}</b><br><small>${esc(v.firstname||'')} ${esc(v.lastname||'')} · ${esc(v.nationality||'')} · ${esc(v.position||'')}</small></button>`}).join('')||note(t('empty'))}catch(err){out.innerHTML=note(err.message,'note err')}},450)}});
-$('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};
-function refresh(){if(document.hidden)return;
-  if($('#dlg').open){const el=$('#dlg').lastChild;el.load?.()}
-  else if(tab==='home'||tab==='live'||(tab==='leagues'&&lg))for(const el of $('#main').children)el.load?.()}
-setInterval(refresh,15000);document.addEventListener('visibilitychange',refresh);
+function showMatch(id){
+ const d=$('#dialog');
+ d.innerHTML=`<button class="close" data-close>✕</button><div id="match-detail">${message(t('loading'))}</div>`;
+ d.showModal();
+ api('match?id='+id).then(j=>{
+  const f=j.data?.[0];
+  if(!f){$('#match-detail').innerHTML=message(t('empty'));return;}
+  const h=f.teams.home,a=f.teams.away;
+  $('#match-detail').innerHTML=`<h2>${esc(f.league.name)}</h2>
+  <div class="hero"><div class="match">
+  <div>${image(h.logo)}<b>${esc(h.name)}</b></div>
+  <div class="score">${f.goals.home??'-'} : ${f.goals.away??'-'}</div>
+  <div>${image(a.logo)}<b>${esc(a.name)}</b></div>
+  </div></div><p class="muted">${esc(f.fixture.status.long)}</p>`;
+ }).catch(e=>$('#match-detail').innerHTML=message(e.message,true));
+}
+$('#nav').addEventListener('click',e=>{
+ const b=e.target.closest('[data-page]');
+ if(!b)return;
+ page=b.dataset.page;
+ render();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.match)showMatch(b.dataset.match);
+ if(b.dataset.player)showPlayer(b.dataset.player);
+ if(b.dataset.tm&&b.dataset.tm!=='')showPlayer(b.dataset.tm);
+ if(b.dataset.league)showLeague(b.dataset.league);
+ if(b.dataset.close)$('#dialog').close();
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='player-search'){
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>searchPlayers(e.target.value.trim()),500);
+ }
+});
+document.addEventListener('click',e=>{
+ if(e.target.id==='compare-button')comparePlayers();
+});
+$('#language').onclick=()=>{
+ language=language==='az'?'tr':language==='tr'?'en':'az';
+ localStorage.setItem('footly-lang',language);
+ $('#language').textContent=language.toUpperCase();
+ render();
+};
+$('#refresh').onclick=render;
 render();
-</script><script src="/transfers.js"></script><script src="/comments.js"></script><script src="/home.js"></script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script></body></html>
+</script>
+</body>
+</html>

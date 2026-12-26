@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: footly
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: API_FOOTBALL_KEY
+        sync: false
+      - key: APISH_KEY
+        sync: false
+      - key: LIVE_TTL
+        value: "30"
+      - key: DAILY_LIMIT
+        value: "90"
+      - key: SPORTMONKS_TOKEN
+        sync: false
+      - key: TM_DAILY_LIMIT
+        value: "33"
